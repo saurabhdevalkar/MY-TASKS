@@ -120,10 +120,10 @@ export const TasksPage: React.FC<TasksPageProps> = ({
   const categories: (TaskCategory | 'All')[] = ['All', 'Coding', 'Study', 'Work', 'Workout', 'Spiritual', 'Personal', 'Finance'];
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
       {/* Daily Velocity Banner */}
-      <div className="glass-card" style={{ padding: '1.75rem 2rem' }}>
+      <div className="glass-card" style={{ padding: '1.25rem 1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div style={{ flex: '1 1 300px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
@@ -152,7 +152,7 @@ export const TasksPage: React.FC<TasksPageProps> = ({
       </div>
 
       {/* Filter Tabs & Search */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div style={{ display: 'flex', gap: '0.25rem', backgroundColor: 'var(--bg-surface)', padding: '0.25rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
           {(['today', 'upcoming', 'overdue', 'all'] as TabFilter[]).map((tab) => {
             const count = tasks.filter((t) => {
@@ -188,7 +188,7 @@ export const TasksPage: React.FC<TasksPageProps> = ({
       </div>
 
       {/* Category Pills */}
-      <div style={{ display: 'flex', gap: '0.4rem', overflowX: 'auto', paddingBottom: '0.2rem' }}>
+      <div style={{ display: 'flex', gap: '0.3rem', overflowX: 'auto', paddingBottom: '0.15rem' }}>
         {categories.map((cat) => {
           const isActive = selectedCategory === cat;
           return (
@@ -207,7 +207,7 @@ export const TasksPage: React.FC<TasksPageProps> = ({
       </div>
 
       {/* Task List */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
         {filteredTasks.length === 0 ? (
           <div className="glass-card" style={{ padding: '4rem 1.5rem', textAlign: 'center' }}>
             <CheckCircle2 size={44} style={{ margin: '0 auto 1rem auto', opacity: 0.3 }} />
@@ -232,10 +232,10 @@ export const TasksPage: React.FC<TasksPageProps> = ({
 
           return (
             <div key={task.id} className="glass-card glass-card-interactive" style={{
-              padding: '1.15rem 1.4rem',
+              padding: '0.9rem 1.1rem',
               borderLeft: `3px solid ${priorityBorderColor}`,
               opacity: task.completed ? 0.6 : 1,
-              borderRadius: '16px',
+              borderRadius: '14px',
             }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.9rem', flex: 1 }}>
@@ -286,7 +286,7 @@ export const TasksPage: React.FC<TasksPageProps> = ({
               </div>
 
               {isExpanded && (
-                <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.25rem' }}>Subtasks</div>
                   {task.subtasks?.map((sub) => (
                     <div key={sub.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.4rem 0.65rem', borderRadius: '9px', backgroundColor: 'var(--bg-surface-elevated)', border: '1px solid var(--border-subtle)' }}>
